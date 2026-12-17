@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tasks</title>
+  <link rel="stylesheet" href="css/prac8-todo.css">
+</head>
+<body>
+
+  <div class="todo-card">
+    <div class="top-row">
+      <h1>My Tasks</h1>
+      <a href="prac8-notes.html" class="nav-link">Sticky Notes →</a>
+    </div>
+
+    <form id="task-form">
+      <input type="text" id="task-input" placeholder="What needs doing?" required>
+      <div class="form-options">
+        <input type="date" id="task-date">
+        <select id="task-priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <button type="submit" class="btn-add">Add</button>
+      </div>
+    </form>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">Active</button>
+      <button class="filter-btn" data-filter="done">Done</button>
+    </div>
+
+    <ul id="task-list"></ul>
+
+    <div class="bottom-row">
+      <span id="task-count">0 tasks left</span>
+      <button id="clear-btn" class="link-btn">Clear completed</button>
+    </div>
+  </div>
+
+  <script src="js/prac8-todo.js"></script>
+</body>
+</html>

@@ -1,23 +1,23 @@
-# Practical 4
+## Practical 4
 
 Name: Lalit Choudhary
 Course: B.Tech CSE
 Topic: Box Model, Typography and Backgrounds
 
-## Viva Questions
+### Viva Questions
 
-### 1. What is the difference between margin and padding?
+#### 1. What is the difference between margin and padding?
 
 Margin is the space outside the border of an element.
 Padding is the space between the content and its border.
 
-### 2. What does background-size: cover do?
+#### 2. What does background-size: cover do?
 
 It adjusts the background image to cover the entire
 container without changing its original aspect ratio.
 Some parts of the image may get cropped.
 
-### 3. Why is border-box easier to work with than content-box?
+#### 3. Why is border-box easier to work with than content-box?
 
 In border-box, the specified width and height include
 the content, padding and border. This makes it easier
@@ -31,7 +31,7 @@ because adjacent vertical margins collapse.
 
 Actual gap measured in DevTools: 30px
 
-# Box Model Observation
+## Box Model Observation
 -Padding:24px
 -border:2px
 -Bottom margin: 20px
@@ -60,3 +60,19 @@ Actual gap measured in DevTools: 30px
 1. **When to use Grid rather than Flexbox:** Use Grid for 2D layouts (rows and columns together, like a dashboard or gallery). Use Flexbox for 1D layouts (a single row or column, like a navbar).
 2. **What does `1fr` mean vs `100%`:** `1fr` takes 1 fraction of the *remaining free space* after fixed sizes and gaps are subtracted. `100%` takes the full container width and can cause overflow when combined with gaps or other columns.
 3. **Difference between `auto-fit` and fixed columns:** Fixed columns (e.g., `repeat(4, 1fr)`) always stay 4 columns even on small screens. `auto-fit` changes the number of columns automatically based on screen width without media queries.
+
+
+## Practical 4: Transitions, Animations & Media Queries
+
+### Why animate `transform` and `opacity`?
+`transform` and `opacity` are handled directly by the GPU (compositor layer), so they run smoothly at 60fps. Animating `top`, `left`, or `margin` forces the browser to recalculate the entire page layout on every frame, causing lag.
+
+### Breakpoint Evidence
+- **360px (Phone):** Navbar links wrap onto a second centred row and feature cards stack in 1 column.
+- **768px (Tablet):** Navbar links sit in one row with the logo, hero heading grows larger, and cards form 2 columns.
+- **1280px (Desktop):** The card area is capped at 1100px wide, centred, and displays 3 columns.
+
+### Viva Questions
+1. **Difference between a transition and an animation:** A transition smoothly changes a property from state A to state B when triggered (like `:hover`). An animation uses `@keyframes`, can have multiple steps, can run automatically on page load, and can loop forever.
+2. **Why write mobile-first CSS?** Small screens get the simplest layout by default with less code to override, and larger screens progressively add columns and spacing using `min-width` queries.
+3. **Why respect `prefers-reduced-motion`?** Some users experience motion sickness, dizziness, or distraction from moving elements, so turning off animations makes the site accessible and comfortable for them.

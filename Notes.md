@@ -35,3 +35,28 @@ Actual gap measured in DevTools: 30px
 -Padding:24px
 -border:2px
 -Bottom margin: 20px
+
+
+## Practical 5: Flexbox
+
+### Resize Test
+- **3 to 2 columns:** around 860px wide
+- **2 to 1 column:** around 580px wide
+- **Why no media query was needed:** Using `flex-wrap: wrap` with `flex: 1 1 260px` tells the browser to fit as many 260px-wide cards as possible in one row and automatically wrap the rest to the next line.
+
+### Viva Questions
+1. **Difference between `justify-content` and `align-items`:** `justify-content` aligns items along the main axis (horizontal in a row), while `align-items` aligns items along the cross axis (vertical in a row).
+2. **What does `flex: 1 1 260px` mean?** `1` = can grow to fill extra space, `1` = can shrink if needed, `260px` = starting/ideal width (`flex-basis`).
+3. **When to choose Flexbox over Grid:** Use Flexbox for 1-dimensional layouts (a single row or column, like a navbar or button group). Use Grid for 2-dimensional layouts (rows and columns together, like a dashboard).
+
+
+## Practical 6: CSS Grid
+
+### Gallery Explanation
+- **Widening the window:** `repeat(auto-fit, minmax(220px, 1fr))` automatically adds more columns whenever another 220px column fits, and stretches them equally to fill leftover space.
+- **Fill gaps (`grid-auto-flow: dense`):** Tells CSS Grid to move smaller items backward into empty holes left by larger 2-column or 2-row images.
+
+### Viva Questions
+1. **When to use Grid rather than Flexbox:** Use Grid for 2D layouts (rows and columns together, like a dashboard or gallery). Use Flexbox for 1D layouts (a single row or column, like a navbar).
+2. **What does `1fr` mean vs `100%`:** `1fr` takes 1 fraction of the *remaining free space* after fixed sizes and gaps are subtracted. `100%` takes the full container width and can cause overflow when combined with gaps or other columns.
+3. **Difference between `auto-fit` and fixed columns:** Fixed columns (e.g., `repeat(4, 1fr)`) always stay 4 columns even on small screens. `auto-fit` changes the number of columns automatically based on screen width without media queries.

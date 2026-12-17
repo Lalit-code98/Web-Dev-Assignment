@@ -90,3 +90,19 @@ Actual gap measured in DevTools: 30px
    Keeping data in an array ("single source of truth") makes filtering, counting, and updating much easier and less bug-prone than scraping text and checkboxes out of the DOM.
 3. **Why is putting user text into `innerHTML` dangerous?**
    The browser parses `innerHTML` as HTML and runs any embedded `<script>` or event handlers (like `onerror`), allowing attackers to run malicious code (XSS).
+
+
+## Practical 9 (Quiz, Leaderboard & Emoji Picker)
+
+### What goes wrong if you forget to stop the old timer (`clearInterval`)?
+If you start a new `setInterval` without clearing the old one, two timers run at the same time. On screen, the countdown drops by 2 seconds every second, the progress bar shrinks twice as fast, and the question times out early.
+
+### Viva Questions
+1. **What can go wrong if two timers are running at once?**
+   Both timers subtract from `timeLeft` simultaneously, making the countdown run twice as fast and causing the quiz to skip questions or end early.
+
+2. **How does your program know which screen to show?**
+   A `showScreen()` function hides all three screens (`start-screen`, `quiz-screen`, `result-screen`) by adding the `.hidden` class (`display: none`), and then removes `.hidden` only from the screen that should be visible.
+
+3. **Why do we use one click listener on the options container instead of one on each button?**
+   New option buttons are created for every question. Putting one listener on the parent `#options-box` (event delegation) handles clicks for all buttons automatically without having to attach and remove listeners every time the question changes.

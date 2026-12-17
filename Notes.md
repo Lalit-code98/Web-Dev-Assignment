@@ -1,8 +1,7 @@
 ## Practical 4
 
-Name: Lalit Choudhary
-Course: B.Tech CSE
-Topic: Box Model, Typography and Backgrounds
+Name: Lalit Choudhary |
+Course: B.Tech CSE | 
 
 ### Viva Questions
 
@@ -23,7 +22,7 @@ In border-box, the specified width and height include
 the content, padding and border. This makes it easier
 to control the total size of an element.
 
-## Margin Collapsing
+### Margin Collapsing
 
 Both paragraphs have a top and bottom margin of 30px.
 The expected gap between them is 30px instead of 60px
@@ -31,7 +30,7 @@ because adjacent vertical margins collapse.
 
 Actual gap measured in DevTools: 30px
 
-## Box Model Observation
+### Box Model Observation
 -Padding:24px
 -border:2px
 -Bottom margin: 20px
@@ -62,7 +61,7 @@ Actual gap measured in DevTools: 30px
 3. **Difference between `auto-fit` and fixed columns:** Fixed columns (e.g., `repeat(4, 1fr)`) always stay 4 columns even on small screens. `auto-fit` changes the number of columns automatically based on screen width without media queries.
 
 
-## Practical 4: Transitions, Animations & Media Queries
+## Practical 7: Transitions, Animations & Media Queries
 
 ### Why animate `transform` and `opacity`?
 `transform` and `opacity` are handled directly by the GPU (compositor layer), so they run smoothly at 60fps. Animating `top`, `left`, or `margin` forces the browser to recalculate the entire page layout on every frame, causing lag.
@@ -76,3 +75,18 @@ Actual gap measured in DevTools: 30px
 1. **Difference between a transition and an animation:** A transition smoothly changes a property from state A to state B when triggered (like `:hover`). An animation uses `@keyframes`, can have multiple steps, can run automatically on page load, and can loop forever.
 2. **Why write mobile-first CSS?** Small screens get the simplest layout by default with less code to override, and larger screens progressively add columns and spacing using `min-width` queries.
 3. **Why respect `prefers-reduced-motion`?** Some users experience motion sickness, dizziness, or distraction from moving elements, so turning off animations makes the site accessible and comfortable for them.
+
+
+## Practical 8: JavaScript DOM (To-Do & Sticky Notes)
+
+### Security Check (XSS)
+- Typing `<img src=x onerror=alert(1)>` into an app that uses `innerHTML` executes the JavaScript and pops up an alert (Cross-Site Scripting / XSS).
+- **Fix:** Creating elements with `document.createElement()` and setting user text with `.textContent` treats the input as plain text, not HTML.
+
+### Viva Questions
+1. **What is event delegation and why do you need it here?**
+   Event delegation attaches one event listener to a parent (`<ul>`) instead of every child (`<li>`). It is needed because tasks are added and removed dynamically, so one listener handles all current and future tasks.
+2. **Why keep task data in an array instead of reading it from the page?**
+   Keeping data in an array ("single source of truth") makes filtering, counting, and updating much easier and less bug-prone than scraping text and checkboxes out of the DOM.
+3. **Why is putting user text into `innerHTML` dangerous?**
+   The browser parses `innerHTML` as HTML and runs any embedded `<script>` or event handlers (like `onerror`), allowing attackers to run malicious code (XSS).

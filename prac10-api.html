@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokémon & Weather App</title>
+  <link rel="stylesheet" href="css/prac10-api.css">
+</head>
+<body>
+
+  <div class="layout">
+    <!-- PART A: POKEMON APP -->
+    <section class="panel">
+      <h1>Pokémon Browser</h1>
+
+      <form id="poke-form" class="search-row">
+        <input type="text" id="poke-input" placeholder="Enter Pokémon (e.g. pikachu)">
+        <button type="submit" class="btn">Search</button>
+      </form>
+
+      <div id="poke-loading" class="spinner hidden"></div>
+      <p id="poke-error" class="error hidden"></p>
+      <div id="poke-result"></div>
+
+      <!-- Own-design: Team Builder (max 6) -->
+      <div class="team-box">
+        <h3>My Team (<span id="team-count">0</span>/6)</h3>
+        <div id="team-bar" class="team-bar"></div>
+      </div>
+
+      <!-- Browse 12 Pokemon with Paging -->
+      <h3>Browse Pokémon</h3>
+      <div id="poke-grid" class="poke-grid"></div>
+
+      <div class="paging">
+        <button id="prev-btn" class="btn-outline" disabled>Previous</button>
+        <span id="page-num">Page 1</span>
+        <button id="next-btn" class="btn-outline">Next</button>
+      </div>
+    </section>
+
+    <!-- PART B: WEATHER APP -->
+    <section class="panel">
+      <h1>Weather Search</h1>
+
+      <form id="weather-form" class="search-row">
+        <input type="text" id="city-input" placeholder="Enter city (e.g. Jaipur)">
+        <button type="submit" class="btn">Search</button>
+      </form>
+
+      <div id="weather-loading" class="spinner hidden"></div>
+      <p id="weather-error" class="error hidden"></p>
+      <div id="weather-result"></div>
+    </section>
+  </div>
+
+  <script src="js/prac10-api.js"></script>
+</body>
+</html>

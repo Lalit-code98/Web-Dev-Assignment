@@ -106,3 +106,22 @@ If you start a new `setInterval` without clearing the old one, two timers run at
 
 3. **Why do we use one click listener on the options container instead of one on each button?**
    New option buttons are created for every question. Putting one listener on the parent `#options-box` (event delegation) handles clicks for all buttons automatically without having to attach and remove listeners every time the question changes.
+
+
+## Practical 10 (REST APIs: Pokémon & Weather)
+
+### JSON Fields Used
+- **PokéAPI:** `name`, `id`, `types[].type.name`, `sprites.other["official-artwork"].front_default`, `stats[].base_stat`, `stats[].stat.name`.
+- **Open-Meteo:** `current.temperature_2m`, `current.wind_speed_10m`, `current.weather_code`, `daily.time`, `daily.temperature_2m_max`, `daily.temperature_2m_min`.
+
+### Timing Evidence (`Promise.all` vs One-by-One)
+- Fetching 12 Pokémon **one at a time** in a loop waits for each request to finish before starting the next (~1.5s–2.5s total).
+- Fetching all 12 **at the same time** with `Promise.all()` sends all 12 requests in parallel, finishing in roughly the time of a single request (~200ms–400ms).
+
+### Viva Questions
+1. **What does `await` do, and why must the function be marked `async`?**
+   `await` pauses the function until a Promise (like `fetch()`) finishes and gives back the result. JavaScript only allows `await` inside functions marked `async` so the rest of the page doesn't freeze while waiting.
+2. **Why do you need to check `response.ok`?**
+   `fetch()` only throws an error on network failures (like no internet). If the server returns a `404 Not Found` or `500` error, `fetch()` still resolves—so checking `response.ok` catches HTTP errors before trying to parse JSON.
+3. **What is the Network tab showing you?**
+   It shows every HTTP request the page makes, including the URL, HTTP status code (e.g., 200 or 404), response size, load time, and the raw JSON data returned by the API.

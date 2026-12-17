@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Dev Quiz</title>
+  <link rel="stylesheet" href="css/prac9-quiz.css">
+</head>
+<body>
+
+  <div class="layout">
+    <!-- Left: Quiz Screens -->
+    <div class="card">
+      <!-- Screen 1: Start -->
+      <div id="start-screen">
+        <h1>Web Dev Quiz</h1>
+        <p>8 questions. Answer fast for bonus points! (Keys 1-4 work too)</p>
+
+        <label for="difficulty">Difficulty:</label>
+        <select id="difficulty">
+          <option value="20">Easy (20s)</option>
+          <option value="15" selected>Medium (15s)</option>
+          <option value="8">Hard (8s)</option>
+        </select>
+
+        <button id="start-btn" class="btn">Start Quiz</button>
+      </div>
+
+      <!-- Screen 2: Quiz -->
+      <div id="quiz-screen" class="hidden">
+        <div class="quiz-top">
+          <span id="q-progress">Q1/8</span>
+          <span id="timer-text">Time left: 15s</span>
+        </div>
+
+        <div class="timer-track">
+          <div id="timer-bar"></div>
+        </div>
+
+        <h2 id="question-text"></h2>
+        <div id="options-box" class="options"></div>
+
+        <div class="quiz-bottom">
+          <span id="score-text">Score: 0</span>
+          <span id="streak-text"></span>
+        </div>
+      </div>
+
+      <!-- Screen 3: Result -->
+      <div id="result-screen" class="hidden">
+        <h2>Quiz Finished!</h2>
+        <p id="final-score" class="big-score"></p>
+
+        <div class="name-row">
+          <input type="text" id="player-name" placeholder="Enter your name">
+          <button id="emoji-toggle" type="button" class="btn-outline">😀</button>
+          <button id="save-score-btn" class="btn">Save</button>
+        </div>
+
+        <!-- Emoji Picker Panel -->
+        <div id="emoji-panel" class="emoji-panel hidden">
+          <div class="emoji-top">
+            <div class="emoji-tabs">
+              <button class="tab-btn active" data-cat="Faces">Faces</button>
+              <button class="tab-btn" data-cat="Animals">Animals</button>
+              <button class="tab-btn" data-cat="Food">Food</button>
+            </div>
+            <input type="text" id="emoji-search" placeholder="Search">
+          </div>
+          <div id="emoji-grid" class="emoji-grid"></div>
+        </div>
+
+        <button id="play-again-btn" class="btn-outline" style="margin-top: 16px;">Play Again</button>
+      </div>
+    </div>
+
+    <!-- Right: Top 5 Leaderboard -->
+    <div class="card">
+      <h2>Leaderboard (Top 5)</h2>
+      <ol id="leaderboard-list" class="leaderboard"></ol>
+    </div>
+  </div>
+
+  <script src="js/prac9-quiz.js"></script>
+</body>
+</html>

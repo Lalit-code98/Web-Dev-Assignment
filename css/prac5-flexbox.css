@@ -1,0 +1,263 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #1e293b;
+  background-color: #f8fafc;
+
+  /* Sticky footer setup */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+/* 1. Sticky Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #2563eb;
+  text-decoration: none;
+  margin-right: auto; /* pushes links & button to the right */
+}
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #334155;
+  font-weight: 500;
+}
+
+.btn-signup {
+  background-color: #2563eb;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-weight: bold;
+}
+
+/* 2. Hero Section */
+.hero {
+  min-height: 60vh;
+  background-color: #eff6ff;
+  padding: 40px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 2.4rem;
+}
+
+.hero p {
+  margin: 0;
+  max-width: 520px;
+  color: #475569;
+  font-size: 1.1rem;
+}
+
+.btn-hero {
+  background-color: #2563eb;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-weight: bold;
+}
+
+/* 3. Sections & Feature Card Grid */
+.section {
+  max-width: 1100px;
+  margin: 48px auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 28px;
+  font-size: 1.8rem;
+}
+
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  flex: 1 1 260px; /* grows, shrinks, ideal width 260px */
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 20px;
+
+  /* Flex column so "Learn more" always sits at the bottom */
+  display: flex;
+  flex-direction: column;
+}
+
+.icon {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+}
+
+.card p {
+  margin: 0 0 16px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.card-link {
+  margin-top: auto;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* 4. Testimonials */
+.testimonials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.testimonial-card {
+  flex: 1 1 280px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.t-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial-card p {
+  margin: 0 0 6px;
+  color: #475569;
+}
+
+/* 5. Pricing Cards */
+.pricing-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.price-card {
+  flex: 1 1 260px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.price-card.featured {
+  border: 2px solid #2563eb;
+  background-color: #eff6ff;
+  padding: 36px 24px; /* makes middle card taller */
+}
+
+.badge {
+  align-self: center;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.price {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.btn-outline {
+  border: 2px solid #2563eb;
+  color: #2563eb;
+  text-decoration: none;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-weight: bold;
+}
+
+/* 6. Footer */
+.footer {
+  background-color: #e2e8f0;
+  text-align: center;
+  padding: 18px;
+  color: #334155;
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* 7. Mobile Layout (below 600px) */
+@media (max-width: 600px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    order: 3; /* moves links below logo and button */
+    width: 100%;
+    justify-content: center;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .testimonial-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}

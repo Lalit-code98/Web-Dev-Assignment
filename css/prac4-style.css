@@ -1,0 +1,137 @@
+/* Google Fonts import (Poppins for headings, Inter for body) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap');
+
+/* 1. Reset */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #1e293b;
+  background-color: #f1f5f9;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* 2. Header with banner image and dark overlay */
+header {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)),
+    url("https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&fit=crop");
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+/* 140x140 circular avatar with white border */
+.profile-img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #ffffff;
+  outline: 3px solid #3b82f6;
+  outline-offset: 4px;
+  margin-bottom: 12px;
+}
+
+header h1 {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 8px 0;
+}
+
+header p {
+  margin: 6px 0;
+}
+
+/* Small uppercase label with letter-spacing */
+.tagline {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+/* 3. Centred main content (max-width 720px) */
+main {
+  max-width: 720px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+/* 4. Section cards */
+section {
+  background-color: #ffffff;
+  padding: 24px;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  margin-bottom: 24px;
+}
+
+section h2 {
+  font-family: "Poppins", sans-serif;
+  margin-top: 0;
+  color: #1e3a8a;
+}
+
+/* 30px top and bottom margin for margin collapsing test */
+section p {
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+/* Italic blockquote with left border */
+blockquote {
+  margin: 20px 0 0;
+  padding: 12px 16px;
+  font-style: italic;
+  border-left: 4px solid #2563eb;
+  background-color: #f8fafc;
+  color: #334155;
+}
+
+/* Skills list */
+ul {
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+
+ul li {
+  margin-bottom: 8px;
+}
+
+/* Links */
+a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* 5. Footer with horizontal gradient */
+footer {
+  background: linear-gradient(90deg, #1e3a8a, #2563eb);
+  color: #ffffff;
+  text-align: center;
+  padding: 18px 16px;
+  margin-top: 40px;
+}
+
+footer p {
+  margin: 0;
+  font-size: 0.9rem;
+}

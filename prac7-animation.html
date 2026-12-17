@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow - Animated</title>
+  <link rel="stylesheet" href="css/prac7-animation.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="#" class="logo">TaskFlow</a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#pricing" class="btn">Sign up</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <h1 class="hero-title">Manage Tasks Easily</h1>
+      <p>A simple app to organize your daily work and finish projects on time.</p>
+      <a href="#features" class="btn btn-cta">Get Started</a>
+    </section>
+
+    <section class="container reveal" id="features">
+      <h2>Features</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>⚡ Fast</h3>
+          <p>Start organizing your tasks in seconds.</p>
+          <a href="#">Learn more</a>
+        </div>
+        <div class="card">
+          <h3>📱 Mobile Ready</h3>
+          <p>Works smoothly on phone, tablet, and desktop.</p>
+          <a href="#">Learn more</a>
+        </div>
+        <div class="card">
+          <h3>🔔 Reminders</h3>
+          <p>Never miss a deadline with simple daily alerts.</p>
+          <a href="#">Learn more</a>
+        </div>
+        <div class="card">
+          <h3>🤝 Team</h3>
+          <p>Share lists with friends or classmates.</p>
+          <a href="#">Learn more</a>
+        </div>
+        <div class="card">
+          <h3>📊 Progress</h3>
+          <p>Track how many tasks you complete each week.</p>
+          <a href="#">Learn more</a>
+        </div>
+        <div class="card">
+          <h3>🔒 Safe</h3>
+          <p>Your notes stay private and backed up.</p>
+          <a href="#">Learn more</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container reveal" id="pricing">
+      <h2>Loading Demo (Spinner for P7)</h2>
+      <div class="spinner"></div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <p>© 2026 TaskFlow</p>
+  </footer>
+
+  <!-- Own-design task: Scroll reveal with IntersectionObserver -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
+
+</body>
+</html>

@@ -125,3 +125,27 @@ If you start a new `setInterval` without clearing the old one, two timers run at
    `fetch()` only throws an error on network failures (like no internet). If the server returns a `404 Not Found` or `500` error, `fetch()` still resolves—so checking `response.ok` catches HTTP errors before trying to parse JSON.
 3. **What is the Network tab showing you?**
    It shows every HTTP request the page makes, including the URL, HTTP status code (e.g., 200 or 404), response size, load time, and the raw JSON data returned by the API.
+
+
+## Practical 11 (localStorage)
+
+### Two-Tab Sync (`storage` event)
+The tab that made the change does not receive the `storage` event because it already knows about its own change; the browser fires the event only on *other* open tabs of the same site so they can sync up.
+
+### Discussion Table
+| Question | Your answer |
+| --- | --- |
+| About how much can one site store? | Around 5 MB per origin. |
+| What type of data can be stored directly? | Only strings (numbers and objects get converted to strings). |
+| How long does the data last? | Forever, until the user or code clears it. |
+| Is it synchronous or asynchronous, and why does that matter? | Synchronous — large reads/writes can briefly block the main thread and freeze the UI. |
+| Is it safe for passwords or login tokens? Why or why not? | No — any JavaScript on the page (including XSS scripts) can read `localStorage`. |
+| How is `sessionStorage` different? | `sessionStorage` is cleared automatically when the browser tab is closed. |
+
+### Viva Questions
+1. **Why do you need `JSON.stringify` before saving an array?**
+   `localStorage` only stores strings. Without `JSON.stringify`, an array or object turns into `[object Object]` and loses its structure.
+2. **Why is `try/catch` around `JSON.parse` important?**
+   If saved data is corrupted or edited manually into invalid JSON, `JSON.parse` throws an error and crashes the app. `try/catch` lets the app safely fall back to an empty array.
+3. **Why is `localStorage` not suitable for a login token?**
+   Any script running on the page can access `localStorage`, so an XSS attack could steal the token. Sensitive tokens belong in `HttpOnly` cookies.

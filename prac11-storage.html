@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocalStorage App</title>
+  <!-- Apply saved theme before page paints (prevents flash) -->
+  <script>
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+  <link rel="stylesheet" href="css/prac11-storage.css">
+</head>
+<body>
+
+  <header class="top-bar">
+    <h1>LocalStorage Hub</h1>
+    <button id="theme-btn" class="btn">Toggle Dark/Light</button>
+  </header>
+
+  <main class="grid">
+    <!-- 1. Saved To-Do List (syncs across 2 tabs) -->
+    <section class="card">
+      <h2>1. Saved Tasks (2-Tab Sync)</h2>
+      <form id="todo-form" class="row">
+        <input type="text" id="todo-input" placeholder="Add a task..." required>
+        <button type="submit" class="btn">Add</button>
+      </form>
+      <ul id="todo-list"></ul>
+      <button id="clear-done-btn" class="btn-outline">Clear Completed</button>
+    </section>
+
+    <!-- 2. Saved Quiz Leaderboard -->
+    <section class="card">
+      <h2>2. Saved Leaderboard</h2>
+      <form id="lb-form" class="row">
+        <input type="text" id="player-name" placeholder="Name + Emoji" required>
+        <input type="number" id="player-score" placeholder="Score" style="width: 80px;" required>
+        <button type="submit" class="btn">Save</button>
+      </form>
+      <ol id="lb-list"></ol>
+      <button id="reset-lb-btn" class="btn-danger">Reset Leaderboard</button>
+    </section>
+
+    <!-- 3. Cached Weather (10 min freshness) -->
+    <section class="card">
+      <h2>3. Cached Weather</h2>
+      <form id="weather-form" class="row">
+        <input type="text" id="city-input" placeholder="City (e.g. Jaipur)" required>
+        <button type="submit" class="btn">Check</button>
+      </form>
+      <p id="cache-stats">Network requests saved: 0</p>
+      <div id="weather-box"></div>
+    </section>
+
+    <!-- 4. Own-Design: Expense Tracker with JSON Export & Import -->
+    <section class="card">
+      <h2>4. Expense Tracker (Export/Import)</h2>
+      <form id="exp-form" class="row">
+        <input type="text" id="exp-title" placeholder="Item (e.g. Coffee)" required>
+        <input type="number" id="exp-amount" placeholder="₹" style="width: 80px;" required>
+        <button type="submit" class="btn">Add</button>
+      </form>
+      <p><strong>Total Spent: ₹<span id="exp-total">0</span></strong></p>
+      <ul id="exp-list"></ul>
+      <div class="row">
+        <button id="export-btn" class="btn-outline">Export JSON</button>
+        <input type="file" id="import-file" accept=".json">
+      </div>
+    </section>
+  </main>
+
+  <script src="js/prac11-storage.js"></script>
+</body>
+</html>
